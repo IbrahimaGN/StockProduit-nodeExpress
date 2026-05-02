@@ -370,7 +370,128 @@
           "200": { "description": "Stock décrémenté avec succès" }
         }
       }
+    },
+    "/approvisionnements": {
+      "post": {
+        "tags": ["Approvisionnements"],
+        "summary": "Créer un approvisionnement",
+        "description": "Enregistre un approvisionnement et met automatiquement à jour la quantité du produit concerné",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["quantite", "fournisseurId", "produitId"],
+                "properties": {
+                  "date": { "type": "string", "format": "date-time", "example": "2024-01-15T10:30:00Z" },
+                  "quantite": { "type": "integer", "example": 100 },
+                  "fournisseurId": { "type": "integer", "example": 1, "description": "Référence vers un fournisseur existant" },
+                  "produitId": { "type": "integer", "example": 1, "description": "Référence vers un produit existant" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Approvisionnement enregistré avec succès et stock mis à jour" }
+        }
+      },
+      "get": {
+        "tags": ["Approvisionnements"],
+        "summary": "Liste de tous les approvisionnements",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Liste des approvisionnements" }
+        }
+      }
+    },
+    "/approvisionnements/{id}": {
+      "get": {
+        "tags": ["Approvisionnements"],
+        "summary": "Récupérer un approvisionnement par son identifiant",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Détails de l'approvisionnement" }
+        }
+      },
+      "put": {
+        "tags": ["Approvisionnements"],
+        "summary": "Modifier un approvisionnement",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": { "type": "string", "format": "date-time" },
+                  "quantite": { "type": "integer", "example": 150 },
+                  "fournisseurId": { "type": "integer", "example": 2 },
+                  "produitId": { "type": "integer", "example": 2 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Approvisionnement modifié avec succès" }
+        }
+      },
+      "delete": {
+        "tags": ["Approvisionnements"],
+        "summary": "Supprimer un approvisionnement",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Approvisionnement supprimé avec succès" }
+        }
+      }
+    },
+    "/approvisionnements/produit/{produitId}": {
+      "get": {
+        "tags": ["Approvisionnements"],
+        "summary": "Récupérer les approvisionnements par produit",
+        "description": "Liste tous les approvisionnements d'un produit spécifique",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "produitId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Identifiant du produit"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Liste des approvisionnements du produit" }
+        }
+      }
     }
-    
   }
 }
